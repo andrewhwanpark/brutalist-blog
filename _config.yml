@@ -38,7 +38,7 @@ logo: /assets/images/favicon.svg
 # Enter your Google Analytics web tracking code (e.g. UA-2110908-2) to activate tracking
 google_analytics:
 
-permalink: /:year/:month/:day/:title/
+permalink: /:title/
 
 # Includes an icon in the footer for each username you enter
 footer-links:
@@ -56,3 +56,11 @@ plugins:
   - jekyll-feed
 
 timezone: Europe/London
+
+# New posts get the post layout without having to say so
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

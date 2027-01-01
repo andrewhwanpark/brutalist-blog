@@ -6,7 +6,9 @@ whole file with: {% raw %}{{ include.html }}{% endraw %}
 {%- assign host = "https://syno.danieln.uk/" -%}
 {%- assign marker = '<img src="' | append: host -%}
 {%- assign opts = ",quality=95,format=webp,fit=scale-down,onerror=redirect/" -%}
-{%- assign parts = include.html | split: marker -%}
+{%- comment -%} Bear's [text](tab:https://...) links open in a new tab here too {%- endcomment -%}
+{%- assign html = include.html | replace: 'href="tab:', 'target="_blank" rel="noopener" href="' -%}
+{%- assign parts = html | split: marker -%}
 {%- for part in parts -%}
 {%- if forloop.first -%}{{ part }}{%- else -%}
 {%- assign path = part | split: '"' | first -%}
