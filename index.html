@@ -9,7 +9,7 @@ layout: default
   {% assign date = currDate %} {% endif %}
   <div class="archive-item">
     <span class="post-date archive-date fs-4"
-      >{{ post.date | date: "%B %d, %Y" }}</span
+      >{{ post.date | date: "%-d %b, %Y" }}</span
     >
     <a href="{{ post.url | relative_url }}" class="archive-title fs-4"
       >{{ post.title }}</a

@@ -1,0 +1,18 @@
+{%- comment -%}
+Serves photos from syno.danieln.uk through Cloudflare image resizing, at 95% quality.
+Posts keep the normal photo address. To go back to full-size originals, replace this
+whole file with: {% raw %}{{ include.html }}{% endraw %}
+{%- endcomment -%}
+{%- assign host = "https://syno.danieln.uk/" -%}
+{%- assign marker = '<img src="' | append: host -%}
+{%- assign opts = ",quality=95,format=webp,fit=scale-down,onerror=redirect/" -%}
+{%- assign parts = include.html | split: marker -%}
+{%- for part in parts -%}
+{%- if forloop.first -%}{{ part }}{%- else -%}
+{%- assign path = part | split: '"' | first -%}
+{%- assign skip = path | size | plus: 1 -%}
+{%- assign rest = part | slice: skip, part.size -%}
+{%- assign dim = site.data.photos[path] -%}
+<img src="{{ host }}cdn-cgi/image/width=2400{{ opts }}{{ path }}" srcset="{{ host }}cdn-cgi/image/width=800{{ opts }}{{ path }} 800w, {{ host }}cdn-cgi/image/width=1600{{ opts }}{{ path }} 1600w, {{ host }}cdn-cgi/image/width=2400{{ opts }}{{ path }} 2400w" sizes="(min-width: 1400px) 1296px, (min-width: 1200px) 1116px, (min-width: 992px) 936px, (min-width: 768px) 696px, (min-width: 576px) 516px, calc(100vw - 24px)" width="{{ dim[0] | default: 1600 }}" height="{{ dim[1] | default: 1200 }}"{% if forloop.index > 2 %} loading="lazy"{% endif %} decoding="async"{{ rest }}
+{%- endif -%}
+{%- endfor -%}
