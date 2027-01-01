@@ -1,6 +1,12 @@
 - name: Home
   link: /
+- name: Aurora
+  link: /aurora/
+- name: NLCs
+  link: /nlcs/
+- name: Storms
+  link: /storms/
+- name: After Dark
+  link: /after-dark/
 - name: About
   link: /about/
-- name: Portfolio
-  link: /portfolio/

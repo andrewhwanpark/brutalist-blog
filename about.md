@@ -8,7 +8,7 @@ permalink: /about/
 
 ![P1014883-2](https://syno.danieln.uk/static/P1015161-Edit-border.jpg)
 
-I enjoy photography, thunderstorms, listening to the blues, and [horror films](tab:https://letterboxd.com/duddits45/films/).
+I enjoy photography, thunderstorms, listening to the blues, and [horror films](https://letterboxd.com/duddits45/films/){:target="_blank" rel="noopener"}.
 
 You might find me chasing storms across North America, hunting the aurora in the night sky, or on the coast during a wind storm.
 
