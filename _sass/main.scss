@@ -113,3 +113,85 @@ body {
 .archive-date {
   font-size: 0.85rem !important;
 }
+
+/* --- Colours from the Bear blog (always dark, whatever the device setting) --- */
+$bear-bg: #282520;
+$bear-heading: rgba(255, 255, 255, 0.87);
+$bear-text: rgba(255, 255, 255, 0.55);
+$bear-quote: #ffcc00;
+$bear-code-bg: #0a2e49;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: $bear-bg !important;
+  color: $bear-text !important;
+}
+
+h1, h2, h3, h4, h5, h6, strong, b {
+  color: $bear-heading !important;
+}
+
+.text-muted,
+.archive-date {
+  color: $bear-text !important;
+}
+
+a,
+a:hover,
+a:focus,
+.archive-title,
+.footer-icon-links,
+.footer-icon-links:hover,
+.footer-icon-links:focus,
+.navbar .navbar-brand,
+.navbar .nav-link.active {
+  color: $bear-heading !important;
+}
+
+.navbar .nav-link {
+  color: $bear-text !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: $bear-heading !important;
+}
+
+.navbar {
+  border-bottom-color: $bear-text;
+}
+
+.navbar-toggler {
+  border-color: $bear-text !important;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.87%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+blockquote {
+  border-left: 1px solid $bear-quote;
+  padding-left: 20px;
+  color: $bear-quote !important;
+}
+
+code,
+.highlight {
+  background-color: $bear-code-bg !important;
+}
+
+code {
+  color: #ffffff;
+}
+
+.light-avatar {
+  display: none !important;
+}
+
+.dark-avatar {
+  display: inline-block !important;
+}
